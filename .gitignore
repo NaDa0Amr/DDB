@@ -1,0 +1,11 @@
+# Local data & OS files
+cockroach-data/
+.DS_Store
+Thumbs.db
+
+# Python (for Person 4 & Person 5)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env

@@ -1,0 +1,94 @@
+services:
+  roach1:
+    image: cockroachdb/cockroach:v23.1.30
+    container_name: roach1
+    hostname: roach1
+    command: >
+      start --insecure
+      --advertise-addr=roach1:26257
+      --listen-addr=0.0.0.0:26257
+      --http-addr=0.0.0.0:8080
+      --join=roach1:26257,roach2:26257,roach3:26257
+    ports:
+      - "26258:26257"
+      - "8080:8080"
+    volumes:
+      - roach1-data:/cockroach/cockroach-data
+    networks:
+      - roachnet
+
+  roach2:
+    image: cockroachdb/cockroach:v23.1.30
+    container_name: roach2
+    hostname: roach2
+    command: >
+      start --insecure
+      --advertise-addr=roach2:26257
+      --listen-addr=0.0.0.0:26257
+      --http-addr=0.0.0.0:8080
+      --join=roach1:26257,roach2:26257,roach3:26257
+    ports:
+      - "26259:26257"
+      - "8081:8080"
+    volumes:
+      - roach2-data:/cockroach/cockroach-data
+    networks:
+      - roachnet
+
+  roach3:
+    image: cockroachdb/cockroach:v23.1.30
+    container_name: roach3
+    hostname: roach3
+    command: >
+      start --insecure
+      --advertise-addr=roach3:26257
+      --listen-addr=0.0.0.0:26257
+      --http-addr=0.0.0.0:8080
+      --join=roach1:26257,roach2:26257,roach3:26257
+    ports:
+      - "26260:26257"
+      - "8082:8080"
+    volumes:
+      - roach3-data:/cockroach/cockroach-data
+    networks:
+      - roachnet
+
+  # Automatically initializes the cluster on first startup for teammates
+  roach-init:
+    image: cockroachdb/cockroach:v23.1.30
+    container_name: roach-init
+    depends_on:
+      - roach1
+      - roach2
+      - roach3
+    networks:
+      - roachnet
+    entrypoint:
+      - /bin/sh
+      - -c
+      - "sleep 5; /cockroach/cockroach init --insecure --host=roach1:26257 || echo 'Cluster already initialized'"
+  
+  haproxy:
+    image: haproxy:3.4-alpine
+    container_name: haproxy
+    hostname: haproxy
+    ports:
+      - "26257:26257"
+      - "8404:8404"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - roach1
+      - roach2
+      - roach3
+    networks:
+      - roachnet
+
+volumes:
+  roach1-data:
+  roach2-data:
+  roach3-data:
+
+networks:
+  roachnet:
+    driver: bridge
