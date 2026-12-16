@@ -29,9 +29,9 @@ psycopg = SimpleNamespace(Error=Error, OperationalError=Disconnect,
     errors=SimpleNamespace(ForeignKeyViolation=KeyError,UniqueViolation=ValueError),
     connect=Mock(return_value=Connection()))
 time, log, dict_row, DSN = Mock(), Mock(), None, "{}"
-tree = ast.parse(Path("main.py").read_text())
+tree = ast.parse(Path("app/db.py").read_text())
 tree.body = [f for f in tree.body if getattr(f,"name",None)=="run"]
-exec(compile(tree,"main.py","exec"))
+exec(compile(tree,"app/db.py","exec"))
 response = SimpleNamespace(headers={})
 work = Mock(side_effect=[Error("40001"), Disconnect(None), "committed"])
 assert run(work,response)=="committed"

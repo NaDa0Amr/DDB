@@ -85,7 +85,9 @@ services:
       - roachnet
 
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: app/Dockerfile
     depends_on: [haproxy, roach-init]
     networks: [roachnet]
     ports: ['127.0.0.1:8000:8000']

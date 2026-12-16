@@ -43,10 +43,10 @@ def diagram():
     block(149,"Seat history","All keys use UUIDs. A seat belongs to one event. The active_seat unique index covers only rows with cancelled_at IS NULL. Cancellation preserves the original request ID and frees the seat for a new booking.")
     c.showPage()
 
-c = Canvas("ERD.pdf")
+c = Canvas("docs/ERD.pdf")
 diagram()
 c.save()
-c = Canvas("report.pdf")
+c = Canvas("docs/report.pdf")
 page("Distributed ticket booking")
 block(676,"01    Request path","A REST client sends a booking to FastAPI. Psycopg connects to HAProxy on port 26257. Round robin selects one of three CockroachDB v23.1.30 SQL gateways. Each gateway can process the same transaction. TCP checks remove unreachable gateways from rotation.")
 block(533,"02    Concurrent writes","Two users may see the same seat as available. The unique partial index decides which insert can commit. A losing request receives HTTP 409. A matching request ID returns the existing booking, even if the original acknowledgement was lost.")

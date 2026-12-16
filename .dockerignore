@@ -1,4 +1,4 @@
 *
-!main.py
-!schema.sql
-!index.html
+!app/
+!db/
+**/__pycache__/

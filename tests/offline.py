@@ -3,7 +3,7 @@ from pathlib import Path
 import sqlite3
 
 db = sqlite3.connect(":memory:")
-sql = Path("schema.sql").read_text().replace(" DEFAULT gen_random_uuid()", "").replace(" DEFAULT now()", "")
+sql = Path("db/schema.sql").read_text().replace(" DEFAULT gen_random_uuid()", "").replace(" DEFAULT now()", "")
 db.executescript("PRAGMA foreign_keys=ON;"+sql+sql)
 db.executescript("""
 INSERT INTO users VALUES ('u','Guest','guest@example.com');
