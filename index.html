@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تذاكر | تجربة الحجز</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#152440;font:15px/1.6 Tahoma,Arial,sans-serif}
+nav,main{width:min(1120px,94%);margin:auto}
+header{background:#10213c;color:white}
+nav,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{min-height:70px;padding:12px 0}
+strong{font-size:22px;margin-left:auto}
+strong span{display:inline-block;background:#55e3bd;color:#10213c;border-radius:6px;padding:0 10px;transform:rotate(-9deg);margin-left:8px}
+a{color:#cce1ef;text-decoration:none;font:14px Arial}
+a:hover{text-decoration:underline}
+.line{justify-content:space-between}
+h1{font-size:26px;margin:22px 0}
+h2{font-size:18px;margin:0 0 12px}
+section{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+article,aside{background:white;border:1px solid #dfe5ee;border-radius:18px;padding:22px;min-width:0}
+button,input,select{font:inherit;border:1px solid #ced9e6;padding:9px 12px;border-radius:9px;background:white;color:inherit}
+input,form button{display:block;width:100%;margin:5px 0 12px}
+button,summary,select{cursor:pointer}
+button:hover:not(:disabled){border-color:#00876e;background:#d3f9ec;color:#09382e}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#086957;color:white;border-color:transparent;font-weight:bold}
+#stage{margin:22px auto 16px;text-align:center;width:72%;border-top:4px solid #9caec6;border-radius:50%;background:linear-gradient(#e5ecf7,white);padding:8px;color:#526784}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;direction:ltr}
+#grid button{padding:8px 0;font:bold 13px Arial;background:#e1f8f1;color:#086957;border:1px solid #bce9dc;border-bottom-width:3px}
+#grid button[aria-pressed=true],#grid button:hover{background:#10213c;color:white;border-color:#10213c}
+small,#date{color:#576980}
+#date{margin-top:8px}
+hr{border:0;border-top:1px solid #e1e7ee;margin:20px 0}
+#tickets button{color:#b62b48;padding:4px 9px}
+aside{margin:20px 0 40px;background:#10213c;color:#eef5ff}
+details{border-top:1px solid #32435e;padding:10px 0;overflow-wrap:anywhere}
+summary,pre{font:14px/1.7 Consolas,monospace;white-space:pre-wrap}
+summary{color:#73e2c6}
+.bad,#error{color:#b52542}
+summary.bad{color:#ffadb5}
+#log{max-height:380px;overflow:auto}
+@media(max-width:800px){section{grid-template-columns:1fr}article,aside{padding:14px}#grid{gap:3px}#grid button{font-size:11px}nav{gap:10px}select{max-width:100%}}
+</style>
+<header><nav><strong><span>•••</span> تذاكر</strong>
+<a href="/docs" target="_blank">Swagger ↗</a>
+<a href="http://localhost:8080" target="_blank">CockroachDB ↗</a>
+<a href="http://localhost:8404/stats" target="_blank">HAProxy ↗</a></nav></header>
+<main>
+<div class="line"><h1>تجربة الحجز</h1><button id="refresh">↻ تحديث الفعاليات والمقاعد</button></div>
+<div id="error" role="alert"></div>
+<section>
+<article>
+<div class="line"><select id="events" aria-label="الفعالية"></select><b id="count"></b></div>
+<div id="date"></div>
+<div id="stage">المسرح</div>
+<div id="grid"></div>
+<small>المقاعد المتاحة فقط، مرتبة حسب الرقم. اختار مقعد للحجز.</small>
+</article>
+<article>
+<h2>بيانات المستخدم</h2>
+<form id="signup">
+<label>الاسم<input id="guest" required maxlength="100" autocomplete="name"></label>
+<label>البريد الإلكتروني<input id="email" type="email" dir="ltr" required autocomplete="email"></label>
+<button>تسجيل المستخدم</button>
+</form>
+<div id="identity" role="status"></div>
+<hr>
+<form id="reserve">
+<div class="line"><h2>المقعد المختار</h2><b id="chosen">—</b></div>
+<button class="primary" id="book" disabled>تأكيد الحجز</button>
+</form>
+<h2>حجوزات الجلسة</h2>
+<div id="tickets" aria-live="polite"></div>
+</article>
+</section>
+<aside><h2>سجل طلبات API</h2><div id="log" dir="ltr"></div></aside>
+</main>
+<script>
+const el = id => document.getElementById(id)
+let user, selected, busy = false
+let events = []
+const tickets = JSON.parse(sessionStorage.getItem('tickets') || '[]')
+const pending = new Map()
+
+async function request(path, body) {
+  const method = body ? 'POST' : 'GET'
+  const start = performance.now()
+  let response, data
+  try {
+    response = await fetch(path, {method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
+    data = await response.json()
+    if (!response.ok) throw Error(typeof data.detail === 'string' ? data.detail : 'راجع تفاصيل الطلب في السجل')
+    return data
+  } finally {
+    const item = document.createElement('details')
+    const title = document.createElement('summary')
+    const json = document.createElement('pre')
+    const header = name => response?.headers.get(name) ?? '—'
+    title.textContent = [response?.status || 'Offline', method, path, 'Node '+header('X-Node'),
+      'Retries '+header('X-Retries'), Math.round(performance.now()-start)+' ms'].join('  ')
+    if (!response?.ok) title.className = 'bad'
+    json.textContent = JSON.stringify({request:body,response:data},null,2)
+    item.append(title,json)
+    el('log').prepend(item)
+    if (el('log').children.length > 40) el('log').lastChild.remove()
+  }
+}
+
+async function write(path, payload) {
+  const key = JSON.stringify([path,payload])
+  if (!pending.has(key)) pending.set(key, crypto.randomUUID())
+  const result = await request(path,{...payload,request_id:pending.get(key)})
+  pending.delete(key)
+  return result
+}
+
+function update() {
+  el('chosen').textContent = selected?.label || '—'
+  el('book').disabled = !user || !selected || busy
+  el('identity').textContent = user ? 'تم التسجيل باسم '+user.name : 'سجّل بياناتك قبل تأكيد الحجز'
+}
+
+async function run(action) {
+  if (busy) return
+  busy = true
+  el('error').textContent = ''
+  document.querySelector('main').inert = true
+  try { await action() }
+  catch (error) { el('error').textContent = error.message }
+  finally {
+    busy = false
+    document.querySelector('main').inert = false
+    update()
+  }
+}
+
+async function loadSeats() {
+  selected = null
+  el('grid').replaceChildren()
+  el('count').textContent = ''
+  const event = events.find(value => value.id === el('events').value)
+  el('date').textContent = event ? new Date(event.starts_at).toLocaleString('ar-EG') : 'لا توجد فعاليات'
+  if (!event) return
+  const seats = await request('/events/'+event.id+'/seats')
+  el('count').textContent = seats.length+' مقعد متاح'
+  seats.sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true}))
+  for (const seat of seats) {
+    const button = document.createElement('button')
+    button.textContent = seat.label
+    button.setAttribute('aria-pressed','false')
+    button.onclick = () => {
+      el('grid').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
+      selected = seat
+      button.setAttribute('aria-pressed','true')
+      update()
+    }
+    el('grid').append(button)
+  }
+}
+
+async function refresh() {
+  const previous = el('events').value
+  events = await request('/events')
+  el('events').replaceChildren(...events.map(event=>new Option(event.title,event.id,false,event.id===previous)))
+  await loadSeats()
+}
+
+function renderTickets() {
+  sessionStorage.setItem('tickets',JSON.stringify(tickets))
+  el('tickets').textContent = tickets.length ? '' : 'لا توجد حجوزات في الجلسة'
+  for (const ticket of tickets) {
+    const row = document.createElement('div')
+    row.className = 'line'
+    row.textContent = ticket.label
+    const cancel = document.createElement('button')
+    cancel.textContent = 'إلغاء الحجز'
+    cancel.onclick = () => run(async () => {
+      await write('/bookings/'+ticket.id+'/cancel',{user_id:ticket.user_id})
+      tickets.splice(tickets.indexOf(ticket),1)
+      renderTickets()
+      await loadSeats()
+    })
+    row.append(cancel)
+    el('tickets').append(row)
+  }
+}
+
+el('signup').oninput = () => { user = null; update() }
+el('signup').onsubmit = event => {
+  event.preventDefault()
+  run(async () => {
+    user = await request('/users',{name:el('guest').value.trim(),email:el('email').value.trim()})
+  })
+}
+el('reserve').onsubmit = event => {
+  event.preventDefault()
+  run(async () => {
+    const booking = await write('/bookings',{user_id:user.id,seat_id:selected.id})
+    tickets.push({id:booking.id,user_id:user.id,label:[el('events').selectedOptions[0].text,selected.label,user.name].join(' · ')})
+    renderTickets()
+    await loadSeats()
+  })
+}
+el('events').onchange = () => run(loadSeats)
+el('refresh').onclick = () => run(refresh)
+renderTickets()
+run(refresh)
+</script>
+</html>

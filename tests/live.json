@@ -1,0 +1,866 @@
+{
+  "summary": {
+    "passed": true,
+    "failover": true,
+    "status": {
+      "200": 90,
+      "409": 31
+    },
+    "nodes": {
+      "1": 38,
+      "2": 37,
+      "3": 15,
+      "-": 31
+    },
+    "p95_ms": 107.78
+  },
+  "requests": [
+    {
+      "path": "events/00000000-0000-4000-8000-000000000001/seats",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 39.43
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 49.51
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 50.09
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 64.26
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 63.29
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 64.47
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 68.48
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 70.25
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 68.8
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 68.5
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 73.21
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 68.65
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 73.12
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 70.26
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 74.55
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 75.69
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 74.03
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 56.68
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 56.67
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 62.38
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 62.6
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 73.44
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 66.39
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 65.22
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 65.23
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 70.44
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 72.44
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 68.25
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 70.69
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 67.98
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 70.32
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 71.1
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 70.06
+    },
+    {
+      "path": "bookings",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 38.16
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 73.5
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 73.72
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 80.01
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 42.82
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 80.56
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 82.26
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 83.0
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 83.29
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 83.84
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 84.02
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 86.14
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 86.1
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 87.31
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 87.24
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 88.89
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 89.3
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 50.69
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 53.72
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 61.58
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 53.06
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 65.51
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 59.67
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 52.54
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 53.83
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 59.72
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 52.21
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 57.79
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 56.41
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 56.3
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 58.41
+    },
+    {
+      "path": "bookings",
+      "status": 409,
+      "node": null,
+      "retries": null,
+      "ms": 60.23
+    },
+    {
+      "path": "bookings",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 7.88
+    },
+    {
+      "path": "events/00000000-0000-4000-8000-000000000001/seats",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.69
+    },
+    {
+      "path": "bookings/0fd58b7d-d91f-432a-9bf3-615cd839feb6/cancel",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 36.15
+    },
+    {
+      "path": "bookings/0fd58b7d-d91f-432a-9bf3-615cd839feb6/cancel",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 45.53
+    },
+    {
+      "path": "bookings",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 34.21
+    },
+    {
+      "path": "bookings/02c9e755-b904-4ddb-82e1-39807e89a033/cancel",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 62.14
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 27.52
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.03
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 26.53
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 24.93
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 22.54
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "3",
+      "retries": "0",
+      "ms": 24.36
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 24.11
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 21.79
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 122.25
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 8.22
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 84.95
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 24.3
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 104.16
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.98
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 61.46
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.44
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 107.78
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 22.73
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 91.21
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.09
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 76.61
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 8.02
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 108.08
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 22.02
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 68.86
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 21.31
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 107.01
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 22.45
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 91.27
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 7.92
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 3089.98
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 23.2
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 3140.1
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 22.73
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 43.23
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 19.8
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 3071.79
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 6.68
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 21.71
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "1",
+      "ms": 3091.96
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 30.02
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 16.31
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 25.83
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 25.01
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 24.17
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 15.79
+    },
+    {
+      "path": "events",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 6.14
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 25.81
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "2",
+      "retries": "0",
+      "ms": 35.67
+    },
+    {
+      "path": "users",
+      "status": 200,
+      "node": "1",
+      "retries": "0",
+      "ms": 29.32
+    }
+  ]
+}
